@@ -1,0 +1,18 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY pyproject.toml README.md ./
+COPY src ./src
+COPY examples ./examples
+
+RUN pip install --no-cache-dir . \
+    && useradd --create-home receiptgate \
+    && mkdir -p /data \
+    && chown receiptgate:receiptgate /data
+
+USER receiptgate
+VOLUME ["/data"]
+
+ENTRYPOINT ["receiptgate", "--store", "/data"]
+CMD ["--help"]

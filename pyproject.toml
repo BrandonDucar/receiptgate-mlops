@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "receiptgate"
+version = "0.1.0"
+description = "Versioned model registry with evaluation gates, human-approved promotion, drift detection, rollback, and hash-chained audit receipts."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Brandon Ducar" }]
+keywords = ["mlops", "model-registry", "evaluation-gates", "drift-detection", "audit-log"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+receiptgate = "receiptgate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
